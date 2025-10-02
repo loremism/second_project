@@ -1,0 +1,29 @@
+{% extends 'second_app/base.html' %}
+{% load static %}
+{% block body_block %}
+<h1>List of all the school</h1>
+ <a href="{% url 'second_app:create' %}" class="btn btn-primary">Create</a>
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">First</th>
+          <th scope="col">Last</th>
+          <th scope="col">Handle</th>
+            <th scope="col">Hand</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for sc in schools %}
+        <tr>
+          <th scope="row">{{sc.id}}</th>
+          <td>{{sc.name}}</td>
+          <td><a href="{{sc.id}}"><i class="fa-solid fa-eye text-info"></i></a></td>
+          <td><a href="{% url 'second_app:update' pk=sc.pk %}"><i class="fa-solid fa-pen-to-square text-warning"></i></a></td>
+            <td><a href="{% url 'second_app:delete' pk=sc.pk %}"><i class="fa-solid fa-trash text-danger"></i></a></td>
+        </tr>
+
+      {% endfor %}
+      </tbody>
+    </table>
+{% endblock %}
